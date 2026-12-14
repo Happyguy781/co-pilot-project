@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <title>Little Elsewhere — tiny adventures for ordinary days</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f0e8;
+      --ink: #292a35;
+      --muted: #777682;
+      --plum: #62527d;
+      --coral: #e48d72;
+      --mint: #dce9df;
+      --line: rgba(41, 42, 53, .13);
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 12%, rgba(232, 199, 157, .25), transparent 28rem),
+        radial-gradient(ellipse at 94% 82%, rgba(193, 205, 190, .34), transparent 30rem),
+        var(--paper);
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 100vh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      min-height: 98px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--serif);
+      font-size: 19px;
+      letter-spacing: -.4px;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--plum);
+      font-size: 17px;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .92fr);
+      align-items: center;
+      gap: clamp(36px, 8vw, 108px);
+      padding: 62px 0 70px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--plum);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      content: "";
+      background: var(--coral);
+    }
+
+    h1 {
+      max-width: 540px;
+      margin: 22px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: .96;
+    }
+
+    h1 span { color: var(--plum); font-style: italic; }
+
+    .intro {
+      max-width: 410px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 31px 0 27px;
+    }
+
+    .filter {
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      background: rgba(255,255,255,.25);
+      cursor: pointer;
+      font-size: 12px;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+
+    .filter:hover { transform: translateY(-2px); }
+    .filter[aria-pressed="true"] {
+      border-color: var(--plum);
+      color: white;
+      background: var(--plum);
+    }
+
+    .surprise-button {
+      min-height: 54px;
+      padding: 0 23px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border: 0;
+      border-radius: 4px;
+      color: white;
+      background: var(--ink);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform .2s, background .2s;
+    }
+
+    .surprise-button:hover { transform: translateY(-2px); background: var(--plum); }
+    .surprise-button:focus-visible, .filter:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    .button-arrow { font-size: 18px; transition: transform .2s; }
+    .surprise-button:hover .button-arrow { transform: translateX(4px); }
+
+    .note {
+      margin-top: 20px;
+      color: #96939a;
+      font-size: 11px;
+      letter-spacing: .03em;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(100%, 440px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(98, 82, 125, .13);
+      border-radius: 50%;
+    }
+
+    .orbit::before, .orbit::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgba(98, 82, 125, .10);
+      border-radius: 50%;
+    }
+
+    .orbit::before { inset: 9%; }
+    .orbit::after { inset: 19%; }
+
+    .sun {
+      position: absolute;
+      top: 8%;
+      right: 12%;
+      width: 47px;
+      height: 47px;
+      border-radius: 50%;
+      background: #eab994;
+      box-shadow: 0 0 0 10px rgba(234, 185, 148, .13), 0 0 0 21px rgba(234, 185, 148, .08);
+    }
+
+    .spark {
+      position: absolute;
+      color: var(--coral);
+      font-size: 19px;
+    }
+
+    .spark.one { top: 19%; left: 13%; }
+    .spark.two { right: 10%; bottom: 23%; color: var(--plum); font-size: 14px; }
+    .spark.three { bottom: 17%; left: 20%; color: #b6a075; font-size: 12px; }
+
+    .quest-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 360px);
+      min-height: 330px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(41, 42, 53, .08);
+      border-radius: 7px;
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 24px 70px rgba(69, 54, 72, .11), 0 2px 6px rgba(69, 54, 72, .05);
+      transform: rotate(-2deg);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .quest-card:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 30px 80px rgba(69, 54, 72, .15); }
+
+    .card-top, .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-label, .card-time {
+      color: #8d8992;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      margin: 24px 0 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint);
+      font-size: 23px;
+    }
+
+    .quest-card h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.16;
+    }
+
+    .quest-card p {
+      margin: 13px 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .card-bottom {
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tiny-star { color: var(--coral); font-size: 17px; }
+
+    .celebration {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 13%;
+      padding: 12px 17px;
+      border: 1px solid rgba(41, 42, 53, .08);
+      border-radius: 5px;
+      color: var(--plum);
+      background: #fffdf8;
+      box-shadow: 0 8px 25px rgba(69, 54, 72, .1);
+      font-family: var(--serif);
+      font-size: 15px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .25s, transform .25s;
+      pointer-events: none;
+    }
+
+    .celebration.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      color: #96939a;
+      font-size: 11px;
+    }
+
+    footer span:last-child { letter-spacing: .06em; }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 36px, 520px); }
+      header { min-height: 76px; }
+      .header-note { font-size: 9px; }
+      main { grid-template-columns: 1fr; gap: 10px; padding: 53px 0 45px; }
+      h1 { max-width: 460px; font-size: clamp(57px, 15vw, 78px); }
+      .scene { min-height: 390px; margin-top: 7px; }
+      .orbit { width: min(100%, 370px); }
+      .quest-card { width: min(100% - 26px, 340px); min-height: 306px; }
+      .celebration { right: 2%; bottom: 8%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="Little Elsewhere home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>little elsewhere</span>
+      </a>
+      <span class="header-note">A pocket-sized change of scene</span>
+    </header>
+
+    <main>
+      <section class="welcome" aria-labelledby="page-title">
+        <div class="eyebrow">For the wonderfully ordinary</div>
+        <h1 id="page-title">Go on a<br><span>tiny adventure.</span></h1>
+        <p class="intro">A small nudge to make an ordinary day feel a little less ordinary. No plans, no pressure. Just see what finds you.</p>
+
+        <div class="filters" role="group" aria-label="Choose an adventure setting">
+          <button class="filter" type="button" data-category="any" aria-pressed="true">Surprise me</button>
+          <button class="filter" type="button" data-category="indoors" aria-pressed="false">Indoors</button>
+          <button class="filter" type="button" data-category="outside" aria-pressed="false">Outside</button>
+          <button class="filter" type="button" data-category="creative" aria-pressed="false">Make something</button>
+        </div>
+
+        <button class="surprise-button" id="surprise" type="button">
+          <span>Find my little adventure</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="note">No sign-up. No streaks. Nothing gets saved.</p>
+      </section>
+
+      <section class="scene" aria-label="Your tiny adventure">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="sun" aria-hidden="true"></div>
+        <span class="spark one" aria-hidden="true">✳</span>
+        <span class="spark two" aria-hidden="true">✦</span>
+        <span class="spark three" aria-hidden="true">✧</span>
+
+        <article class="quest-card" aria-live="polite" aria-atomic="true">
+          <div class="card-top">
+            <span class="card-label" id="category">A small noticing</span>
+            <span class="card-time" id="duration">3 minutes</span>
+          </div>
+          <div>
+            <div class="card-icon" id="icon" aria-hidden="true">☁️</div>
+            <h2 id="quest-title">Find a cloud that looks like something.</h2>
+            <p id="quest-description">Give it a name. If it changes shape, that's just its next chapter.</p>
+          </div>
+          <div class="card-bottom">
+            <span class="card-label">Your only mission</span>
+            <span class="tiny-star" aria-hidden="true">✳</span>
+          </div>
+        </article>
+        <div class="celebration" id="celebration" role="status" aria-live="polite">Nicely wandered. ✨</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for the in-between moments.</span>
+      <span>TAKE THE LONG WAY ✳</span>
+    </footer>
+  </div>
+
+  <script>
+    const adventures = [
+      { category: "indoors", label: "A small noticing", icon: "☕", minutes: 2, title: "Give your next sip your full attention.", description: "Notice the warmth, the smell, the tiny pause in your day. That's the whole adventure." },
+      { category: "indoors", label: "A tiny reset", icon: "🪟", minutes: 4, title: "Make one corner feel like a fresh start.", description: "Tidy, rearrange, or add one little thing you love. Stop when it feels a bit more you." },
+      { category: "indoors", label: "A small noticing", icon: "🎵", minutes: 3, title: "Listen for the quietest sound nearby.", description: "Let the background come forward. What had been there all along?" },
+      { category: "indoors", label: "A soft hello", icon: "💌", minutes: 2, title: "Send someone a very specific thank-you.", description: "Tell them one small thing they did that stuck with you. Specific is its own kind of magic." },
+      { category: "outside", label: "A small noticing", icon: "🍃", minutes: 5, title: "Find a cloud that looks like something.", description: "Give it a name. If it changes shape, that's just its next chapter." },
+      { category: "outside", label: "A tiny expedition", icon: "🧭", minutes: 7, title: "Take the next turn you've never taken.", description: "Only if it feels safe and convenient. Follow the street for a few minutes, then find your way back." },
+      { category: "outside", label: "A small noticing", icon: "🌿", minutes: 4, title: "Find three different shades of green.", description: "A leaf, a sign, a mossy corner. The world is hiding a tiny color collection for you." },
+      { category: "outside", label: "A soft hello", icon: "👋", minutes: 2, title: "Trade a smile with a passing stranger.", description: "No need to force it. Just leave a little warmth in the world if a moment opens up." },
+      { category: "creative", label: "A tiny creation", icon: "✏️", minutes: 5, title: "Draw the room without lifting your pen.", description: "It can be wonderfully wonky. Especially if it's wonderfully wonky." },
+      { category: "creative", label: "A tiny creation", icon: "📖", minutes: 3, title: "Write a two-line story about an object.", description: "Choose the nearest thing. Give it a secret, a destination, or a very small problem." },
+      { category: "creative", label: "A tiny creation", icon: "🎨", minutes: 4, title: "Invent a color and give it a name.", description: "What does it look like? What would you paint with it? There are no wrong colors here." },
+      { category: "creative", label: "A tiny creation", icon: "🪴", minutes: 5, title: "Make a tiny sculpture from nearby things.", description: "Arrange a few harmless objects into something new. Give your masterpiece an overly grand title." }
+    ];
+
+    const filters = document.querySelectorAll(".filter");
+    const surpriseButton = document.querySelector("#surprise");
+    const categoryLabel = document.querySelector("#category");
+    const duration = document.querySelector("#duration");
+    const icon = document.querySelector("#icon");
+    const title = document.querySelector("#quest-title");
+    const description = document.querySelector("#quest-description");
+    const celebration = document.querySelector("#celebration");
+    let activeCategory = "any";
+    let celebrationTimer;
+
+    function showAdventure() {
+      const options = adventures.filter((adventure) =>
+        activeCategory === "any" || adventure.category === activeCategory
+      );
+      const adventure = options[Math.floor(Math.random() * options.length)];
+
+      categoryLabel.textContent = adventure.label;
+      duration.textContent = `${adventure.minutes} minutes`;
+      icon.textContent = adventure.icon;
+      title.textContent = adventure.title;
+      description.textContent = adventure.description;
+      celebration.classList.remove("show");
+      surpriseButton.querySelector("span").textContent = "Find another little adventure";
+    }
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        activeCategory = filter.dataset.category;
+        filters.forEach((item) => item.setAttribute("aria-pressed", String(item === filter)));
+        showAdventure();
+      });
+    });
+
+    surpriseButton.addEventListener("click", () => {
+      showAdventure();
+      celebration.textContent = "A new little possibility. ✨";
+      celebration.classList.add("show");
+      window.clearTimeout(celebrationTimer);
+      celebrationTimer = window.setTimeout(() => celebration.classList.remove("show"), 1800);
+    });
+  </script>
+</body>
+</html>
